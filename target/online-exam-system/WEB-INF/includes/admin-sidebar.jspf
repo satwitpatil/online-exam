@@ -1,0 +1,64 @@
+<div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+<aside id="appSidebar" class="sidebar">
+    <a href="${pageContext.request.contextPath}/admin/dashboard" class="sidebar-brand">
+        <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+            <div class="fw-bold lh-sm">ExamPulse</div>
+            <div class="sidebar-role-pill">Admin Console</div>
+        </div>
+    </a>
+
+    <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Overview</div>
+        <a href="${pageContext.request.contextPath}/admin/dashboard"
+           class="sidebar-link ${activeMenu == 'dashboard' ? 'active' : ''}">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+
+        <div class="sidebar-section-label mt-2">Examination</div>
+        <a href="${pageContext.request.contextPath}/admin/exams"
+           class="sidebar-link ${activeMenu == 'exams' ? 'active' : ''}">
+            <i class="bi bi-journal-text"></i><span>Manage Exams</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/admin/questions"
+           class="sidebar-link ${activeMenu == 'questions' ? 'active' : ''}">
+            <i class="bi bi-question-square"></i><span>Question Bank</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/admin/questions?action=new"
+           class="sidebar-link ${activeMenu == 'add-question' ? 'active' : ''}">
+            <i class="bi bi-plus-circle"></i><span>Add Question</span>
+        </a>
+
+        <div class="sidebar-section-label mt-2">Academic Records</div>
+        <a href="${pageContext.request.contextPath}/admin/students"
+           class="sidebar-link ${activeMenu == 'students' ? 'active' : ''}">
+            <i class="bi bi-people"></i><span>Registered Students</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/admin/results"
+           class="sidebar-link ${activeMenu == 'results' ? 'active' : ''}">
+            <i class="bi bi-bar-chart-line"></i><span>Exam Results</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <div class="avatar-circle">
+                <c:out value="${fn:substring(sessionScope.loggedAdmin.fullName, 0, 1)}"/>
+            </div>
+            <div class="overflow-hidden">
+                <div class="text-white fw-semibold text-truncate small">
+                    <c:out value="${sessionScope.loggedAdmin.fullName}"/>
+                </div>
+                <div class="text-secondary text-truncate" style="font-size: 0.75rem;">
+                    <c:out value="${sessionScope.loggedAdmin.email}"/>
+                </div>
+            </div>
+        </div>
+        <form method="post" action="${pageContext.request.contextPath}/logout">
+            <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+            <button type="submit" class="btn btn-outline-light btn-sm w-100 rounded-3">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </button>
+        </form>
+    </div>
+</aside>

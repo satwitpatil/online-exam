@@ -1,0 +1,48 @@
+<div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+<aside id="appSidebar" class="sidebar">
+    <a href="${pageContext.request.contextPath}/student/dashboard" class="sidebar-brand">
+        <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+        <div>
+            <div class="fw-bold lh-sm">ExamPulse</div>
+            <div class="sidebar-role-pill">Student Portal</div>
+        </div>
+    </a>
+
+    <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Menu</div>
+        <a href="${pageContext.request.contextPath}/student/dashboard"
+           class="sidebar-link ${activeMenu == 'dashboard' ? 'active' : ''}">
+            <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/student/exams"
+           class="sidebar-link ${activeMenu == 'exams' ? 'active' : ''}">
+            <i class="bi bi-pencil-square"></i><span>Available Exams</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/student/results"
+           class="sidebar-link ${activeMenu == 'results' ? 'active' : ''}">
+            <i class="bi bi-award"></i><span>My Results</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-user">
+            <div class="avatar-circle">
+                <c:out value="${fn:substring(sessionScope.loggedStudent.fullName, 0, 1)}"/>
+            </div>
+            <div class="overflow-hidden">
+                <div class="text-white fw-semibold text-truncate small">
+                    <c:out value="${sessionScope.loggedStudent.fullName}"/>
+                </div>
+                <div class="text-secondary text-truncate" style="font-size: 0.75rem;">
+                    <c:out value="${sessionScope.loggedStudent.rollNumber}"/>
+                </div>
+            </div>
+        </div>
+        <form method="post" action="${pageContext.request.contextPath}/logout">
+            <input type="hidden" name="_csrf" value="${sessionScope.csrfToken}">
+            <button type="submit" class="btn btn-outline-light btn-sm w-100 rounded-3">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </button>
+        </form>
+    </div>
+</aside>

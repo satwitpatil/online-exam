@@ -1,0 +1,18 @@
+<c:if test="${not empty sessionScope.flashSuccess}">
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm border-0 mb-4"
+         role="alert" data-auto-dismiss="true">
+        <i class="bi bi-check-circle-fill fs-5"></i>
+        <div><c:out value="${sessionScope.flashSuccess}"/></div>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <c:remove var="flashSuccess" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.flashError}">
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm border-0 mb-4"
+         role="alert">
+        <i class="bi bi-exclamation-octagon-fill fs-5"></i>
+        <div><c:out value="${sessionScope.flashError}"/></div>
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <c:remove var="flashError" scope="session"/>
+</c:if>
