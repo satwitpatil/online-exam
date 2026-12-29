@@ -178,7 +178,7 @@ Alternatively, you can leave `db.properties` untouched and set environment varia
 
 4. Open your browser:
    ```text
-   http://localhost:8080/online-exam-system/
+   http://localhost:8081/online-exam-system/
    ```
 
 5. To stop Tomcat later:
@@ -193,7 +193,7 @@ Alternatively, you can leave `db.properties` untouched and set environment varia
 3. Wait for Maven to download dependencies.
 4. Open the **Servers** tab → click **No servers are available...** → select **Apache → Tomcat v10.1 Server** → point to `C:\apache-tomcat-10.1`.
 5. Right-click the project → **Run As → Run on Server** → select Tomcat v10.1.
-6. Eclipse launches the app at `http://localhost:8080/online-exam-system/`.
+6. Eclipse launches the app at `http://localhost:8081/online-exam-system/`.
 
 ### Option C: VS Code
 
@@ -205,7 +205,7 @@ Alternatively, you can leave `db.properties` untouched and set environment varia
 3. Build via Maven sidebar (`package` lifecycle) or terminal (`mvn clean package`).
 4. In the **Servers** panel (from Community Server Connectors), add **Apache Tomcat 10.1** pointing to `C:\apache-tomcat-10.1`.
 5. Start the server, right-click it → **Add Deployment → File** → choose `target/online-exam-system.war`.
-6. Open `http://localhost:8080/online-exam-system/`.
+6. Open `http://localhost:8081/online-exam-system/`.
 
 ---
 
