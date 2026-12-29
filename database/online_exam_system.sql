@@ -157,7 +157,7 @@ INSERT INTO admins (full_name, username, email, password_hash)
 VALUES (
     'System Administrator',
     'admin',
-    'admin@examportal.com',
+    'Admin@123',
     '65536:6rC6Ksqt4f7ptghzAatOGw==:WPjZmUFUA8Nxp9iKr7hnhp7s0R/3M08Fg+e2QJUZ7/M='
 );
 
